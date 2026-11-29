@@ -36,7 +36,8 @@
   const brand = curtain ? curtain.querySelector(".curtain__brand") : null;
 
   // ブランド文字を1文字ずつ分割(スタッガー用)
-  if (brand) {
+  // HTML側で分割済みの場合はそのまま使う(再分割の瞬間に文字が戻るのを防ぐ)
+  if (brand && !brand.querySelector(".b-char")) {
     const text = brand.textContent;
     brand.textContent = "";
     brand.setAttribute("aria-label", text);
@@ -52,9 +53,9 @@
 
   // ---- 入場アニメーション ----
   // サイト内を移動してきた場合は「遷移用の幕」として文字を出さない
-  let plainEntry = false;
+  let plainEntry = document.documentElement.classList.contains("pf-plain");
   try {
-    plainEntry = sessionStorage.getItem("pf-entered") === "1";
+    if (!plainEntry) plainEntry = sessionStorage.getItem("pf-entered") === "1";
     if (!plainEntry && document.referrer) {
       const ref = new URL(document.referrer);
       plainEntry =
