@@ -19,7 +19,22 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261124-1">
+  <link rel="stylesheet" href="style.css?v=20261130-1">
+  <script>
+    // ページ遷移で来た場合は、bodyが描かれる前に <html> へ印を付ける。
+    // script.js が動くまでの一瞬だけブランド文字が見えるチラつきを防ぐため。
+    (function () {
+      try {
+        var plain = sessionStorage.getItem("pf-entered") === "1";
+        if (!plain && document.referrer) {
+          var ref = new URL(document.referrer);
+          plain = ref.origin === location.origin ||
+            ref.href.indexOf("k12ma.github.io/founder.portfolio") !== -1;
+        }
+        if (plain) document.documentElement.classList.add("pf-plain");
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
@@ -27,7 +42,7 @@
   <!-- ===== Page transition curtain (ローディング兼ページ遷移の幕) ===== -->
   <div class="curtain" id="curtain">
     <div class="curtain__panel" id="curtainPanel">
-      <p class="curtain__brand">Portfolio</p>
+      <p class="curtain__brand" aria-label="Portfolio"><span class="b-char" aria-hidden="true" style="transition-delay:0s">P</span><span class="b-char" aria-hidden="true" style="transition-delay:0.035s">o</span><span class="b-char" aria-hidden="true" style="transition-delay:0.07s">r</span><span class="b-char" aria-hidden="true" style="transition-delay:0.105s">t</span><span class="b-char" aria-hidden="true" style="transition-delay:0.14s">f</span><span class="b-char" aria-hidden="true" style="transition-delay:0.175s">o</span><span class="b-char" aria-hidden="true" style="transition-delay:0.21s">l</span><span class="b-char" aria-hidden="true" style="transition-delay:0.245s">i</span><span class="b-char" aria-hidden="true" style="transition-delay:0.28s">o</span></p>
     </div>
   </div>
 
@@ -362,7 +377,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261124-1"></script>
+  <script src="script.js?v=20261130-1"></script>
 </body>
 
 </html>
