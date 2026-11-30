@@ -73,6 +73,17 @@ ul { list-style: none; }
 /* headの先行判定で遷移と分かった場合は、最初の描画から文字を出さない */
 html.pf-plain .curtain__brand { display: none; }
 
+/* MECHAEDUへ出ていくときの幕:MECHAEDUサイトのカーテンと同じ青グラデーションにし、
+   Portfolioの文字は出さない(向こうのカーテンでMECHAEDUの文字が出る) */
+.curtain--mechaedu .curtain__panel {
+  background: linear-gradient(135deg, #1d4fd8, #2563eb 55%, #5b8def);
+}
+.curtain--mechaedu .curtain__panel::before,
+.curtain--mechaedu .curtain__panel::after {
+  background: linear-gradient(135deg, #1d4fd8, #2563eb 55%, #5b8def);
+}
+.curtain--mechaedu .curtain__brand { display: none; }
+
 /* 幕の中央の大型ブランドタイポ */
 .curtain__brand {
   font-family: var(--font-en); font-weight: 800;

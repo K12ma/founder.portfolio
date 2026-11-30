@@ -83,9 +83,12 @@
   setTimeout(openCurtain, 3200); // フォールバック
 
   // ---- 退場アニメーション(ページ間リンクを横取り) ----
-  const closeCurtainAndGo = (href) => {
+  let leaving = false;
+  const closeCurtainAndGo = (href, newTab) => {
+    if (leaving) return;
+    leaving = true;
     if (!curtain || !panel) {
-      location.href = href;
+      if (newTab) { window.open(href, "_blank"); } else { location.href = href; }
       return;
     }
     curtain.classList.remove("is-open");
@@ -97,15 +100,38 @@
     void panel.offsetHeight; // reflow
     panel.style.transition = "";
     panel.style.transform = "translateY(0)";
-    setTimeout(() => { location.href = href; }, prefersReduced ? 0 : 1050);
+    setTimeout(() => {
+      if (newTab) {
+        window.open(href, "_blank");
+        // 別タブで開いたので、このページの幕は開けて元の状態に戻す
+        panel.style.transform = "";
+        curtain.classList.add("is-open");
+        setTimeout(() => {
+          curtain.classList.remove("curtain--mechaedu");
+          leaving = false;
+        }, 1100);
+      } else {
+        location.href = href;
+      }
+    }, prefersReduced ? 0 : 1050);
   };
 
   document.querySelectorAll("a[href]").forEach((a) => {
     const href = a.getAttribute("href");
     if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-    if (a.target === "_blank") return;
     let url;
     try { url = new URL(href, location.href); } catch { return; }
+    // MECHAEDUへ行くときだけ、MECHAEDUサイトのカーテンと同じ青い幕を出す
+    if (url.href.includes("mechaedu-e8de1.web.app")) {
+      a.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (curtain) curtain.classList.add("curtain--mechaedu");
+        closeCurtainAndGo(url.href, a.target === "_blank");
+      });
+      return;
+    }
+    if (a.target === "_blank") return;
     // 同一サイト(ローカル or GitHub Pages)のページ遷移のみアニメーション
     const sameSite =
       url.origin === location.origin ||
@@ -120,6 +146,8 @@
   // 戻る/進む(bfcache)で幕が残らないようにリセット
   window.addEventListener("pageshow", (e) => {
     if (e.persisted && curtain && panel) {
+      leaving = false;
+      curtain.classList.remove("curtain--mechaedu");
       panel.style.transition = "none";
       panel.style.transform = "";
       curtain.classList.add("is-intro", "is-open");
