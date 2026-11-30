@@ -14,19 +14,9 @@
     rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261130-1">
   <script>
-    // ページ遷移で来た場合は、bodyが描かれる前に <html> へ印を付ける。
-    // script.js が動くまでの一瞬だけブランド文字が見えるチラつきを防ぐため。
-    (function () {
-      try {
-        var plain = sessionStorage.getItem("pf-entered") === "1";
-        if (!plain && document.referrer) {
-          var ref = new URL(document.referrer);
-          plain = ref.origin === location.origin ||
-            ref.href.indexOf("k12ma.github.io/founder.portfolio") !== -1;
-        }
-        if (plain) document.documentElement.classList.add("pf-plain");
-      } catch (e) {}
-    })();
+    // Linksページでは、カーテンのブランド文字は開き方によらず常に出さない。
+    // bodyが描かれる前に <html> へ印を付け、最初の描画から文字なしにする。
+    document.documentElement.classList.add("pf-plain");
   </script>
 </head>
 
