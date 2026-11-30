@@ -18,6 +18,12 @@
     // bodyが描かれる前に <html> へ印を付け、最初の描画から文字なしにする。
     document.documentElement.classList.add("pf-plain");
   </script>
+  <style>
+      /* Linksページは単独ページのため、ポートフォリオへつなぐヘッダーとモバイルメニューは表示しない */
+    body.page-links .header,
+    body.page-links .menu { display: none !important; }
+    body.page-links .hero { padding-top: 72px; }
+  </style>
 </head>
 
 <body class="page-links">
